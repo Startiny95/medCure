@@ -1,5 +1,5 @@
 ## Description
-<!-- What did you change, and why? -->
+Adds a pull request template based on the checklist in `CONTRIBUTING.md`, so contributors no longer have to copy it by hand.
 
 ## Related issue
 Closes #
