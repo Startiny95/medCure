@@ -61,7 +61,7 @@ In India, **out-of-pocket pharmaceutical expenditure accounts for over 50% of di
 
 ---
 
-# 🏗️ System Architecture
+## 🏗️ System Architecture
 
 ```text
                +--------------------------------------------+
@@ -103,7 +103,7 @@ In India, **out-of-pocket pharmaceutical expenditure accounts for over 50% of di
 
 ---
 
-# 📁 Project Structure
+## 📁 Project Structure
 
 ```text
 medCure/
