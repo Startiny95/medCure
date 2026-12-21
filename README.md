@@ -8,7 +8,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/Tests-46%20Passed%20(100%25)-success?style=for-the-badge&logo=pytest&logoColor=white)](backend/tests/)
+[![Tests](<https://img.shields.io/badge/Tests-46%20Passed%20(100%25)-success?style=for-the-badge&logo=pytest&logoColor=white>)](backend/tests/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
 
 > **"Every medicine match. Every price. Every claim backed by evidence."**
@@ -31,6 +31,7 @@ In India, **out-of-pocket pharmaceutical expenditure accounts for over 50% of di
 
 - [Core Features](#-core-features)
 - [System Architecture](#-system-architecture)
+- [Project Structure](#project-structure)
 - [Verified Datasets Provenance](#-verified-datasets-provenance)
 - [Quickstart: Local Installation Guide](#-quickstart-local-installation-guide)
   - [Prerequisites](#prerequisites)
@@ -40,27 +41,27 @@ In India, **out-of-pocket pharmaceutical expenditure accounts for over 50% of di
 - [Running Automated Tests](#-running-automated-tests)
 - [Local AI / Gemma Setup (Optional)](#-local-ai--gemma-setup-optional)
 - [REST API Reference](#-rest-api-reference)
-- [Hacktoberfest & Contributing](#-hacktoberfest--contributing)
-- [Clinical & Legal Disclaimer](#-clinical--legal-disclaimer)
+- [Hacktoberfest &amp; Contributing](#-hacktoberfest--contributing)
+- [Clinical &amp; Legal Disclaimer](#-clinical--legal-disclaimer)
 - [License](#-license)
 
 ---
 
 ## ✨ Core Features
 
-| Feature | Description |
-| :--- | :--- |
-| **🔍 Staged Search Engine** | Combines exact token matching, brand-to-generic alias expansion (e.g. *Crocin → Paracetamol*), and typo-tolerant RapidFuzz matching across 2,439 genuine PMBJP catalogue entries. |
-| **⚖️ Deterministic Clinical Verification** | Itemizes molecule overlap, strength equivalence, dosage formulation (tablet vs syrup), and release profile (IR vs SR). Rejects comparisons when attributes mismatch. |
-| **🧾 3-Tier Whole-Prescription Studio** | Multi-item basket manager with **3 distinct totals**: Confirmed Savings, Quarantined Items (unresolved strengths/formulations), and Excluded Savings. |
-| **📄 Pharmacist PDF Report** | Generates deterministic, printable PDF prescription handover reports via ReportLab with embedded QR codes, clinical disclaimers, and audit IDs. |
-| **📷 Packaging OCR & Quality Audit** | OpenCV pipeline assessing brightness, blur (Laplacian variance), and foil glare before running EasyOCR extraction on medicine blister packs. |
-| **📍 Jan Aushadhi Kendra Locator** | Pincode and GPS-assisted Kendra finder using spherical Haversine formulas with a mandatory stock boundary disclaimer. |
-| **🕸️ Medicine Evidence Graph** | SQLite-backed immutable chain linking user query → extraction node → catalogue candidate → attribute verification → price evidence → final decision. |
+| Feature                                            | Description                                                                                                                                                                          |
+| :------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **🔍 Staged Search Engine**                  | Combines exact token matching, brand-to-generic alias expansion (e.g. *Crocin → Paracetamol*), and typo-tolerant RapidFuzz matching across 2,439 genuine PMBJP catalogue entries. |
+| **⚖️ Deterministic Clinical Verification** | Itemizes molecule overlap, strength equivalence, dosage formulation (tablet vs syrup), and release profile (IR vs SR). Rejects comparisons when attributes mismatch.                 |
+| **🧾 3-Tier Whole-Prescription Studio**      | Multi-item basket manager with **3 distinct totals**: Confirmed Savings, Quarantined Items (unresolved strengths/formulations), and Excluded Savings.                          |
+| **📄 Pharmacist PDF Report**                 | Generates deterministic, printable PDF prescription handover reports via ReportLab with embedded QR codes, clinical disclaimers, and audit IDs.                                      |
+| **📷 Packaging OCR & Quality Audit**         | OpenCV pipeline assessing brightness, blur (Laplacian variance), and foil glare before running EasyOCR extraction on medicine blister packs.                                         |
+| **📍 Jan Aushadhi Kendra Locator**           | Pincode and GPS-assisted Kendra finder using spherical Haversine formulas with a mandatory stock boundary disclaimer.                                                                |
+| **🕸️ Medicine Evidence Graph**             | SQLite-backed immutable chain linking user query → extraction node → catalogue candidate → attribute verification → price evidence → final decision.                            |
 
 ---
 
-## 🏗️ System Architecture
+# 🏗️ System Architecture
 
 ```text
                +--------------------------------------------+
@@ -101,6 +102,30 @@ In India, **out-of-pocket pharmaceutical expenditure accounts for over 50% of di
 ```
 
 ---
+
+# 📁 Project Structure
+
+```text
+medCure/
+├── backend/
+│   ├── app/
+│   │   ├── main.py        # FastAPI entry point
+│   │   ├── api/           # REST API routes
+│   │   ├── core/          # App configuration
+│   │   ├── schemas/       # Pydantic data models
+│   │   └── services/      # Search, verification, OCR, PDF reports, etc.
+│   ├── tests/             # pytest test suite
+│   └── requirements.txt
+├── frontend/
+│   └── src/
+│       ├── components/    # UI views and cards
+│       ├── App.tsx        # Main app component
+│       ├── api.ts         # Calls to the backend
+│       └── types.ts       # Shared TypeScript types
+├── data/                  # Medicine price datasets and quality report
+├── CONTRIBUTING.md
+└── run_*.ps1              # Windows scripts to run the app and tests
+```
 
 ## 📊 Verified Datasets Provenance
 
@@ -156,7 +181,7 @@ pip install -r backend/requirements.txt
 python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
 ```
 
-The backend will be live at **`http://127.0.0.1:8000`**.  
+The backend will be live at **`http://127.0.0.1:8000`**.
 Interactive Swagger API documentation is available at **`http://127.0.0.1:8000/docs`**.
 
 ### Step 3: Frontend Setup
@@ -187,9 +212,11 @@ MedWise features a 100% passing test suite with 46 automated tests across 8 test
 # From project root with virtual environment activated:
 python -m pytest -v
 ```
+
 *(On Windows you can also run `.\run_tests.ps1`)*
 
 ### Test Coverage Highlights:
+
 - **`test_search.py`**: Exact token matches, RapidFuzz typo tolerance, alias resolution, abstention on unknown drugs.
 - **`test_verification.py`**: Active salt overlap, single vs multi-ingredient combination safety, dosage form compatibility.
 - **`test_prescription_service.py`**: Multi-item prescription lifecycle, 3-tier calculations, ReportLab PDF generation.
@@ -216,22 +243,22 @@ MedWise is designed to work **100% offline and deterministically** without AI. H
 
 ## 🔌 REST API Reference
 
-| Endpoint | Method | Description |
-| :--- | :--- | :--- |
-| `/api/health` | `GET` | Health check, catalogue product count, Kendra store count |
-| `/api/medicines/search` | `GET` | Staged candidate medicine search (`q`, `limit`, `include_ceiling`) |
-| `/api/medicines/{product_id}` | `GET` | Retrieve catalogue product by stable ID (`GEN-xx`, `CEIL-xx`) |
-| `/api/verify` | `POST` | Deterministically verify candidate equivalence and calculate price savings |
-| `/api/evidence/{decision_id}` | `GET` | Retrieve full Medicine Evidence Graph chain for any decision |
-| `/api/evidence` | `GET` | Audit list of recent verification decisions from SQLite |
-| `/api/prescriptions` | `POST` | Create a new multi-item prescription container |
-| `/api/prescriptions/{id}` | `GET` | Retrieve prescription items and calculated 3-tier totals |
-| `/api/prescriptions/{id}/items` | `POST` | Add prescribed medicine, match generic candidate, run verification |
-| `/api/prescriptions/{id}/pdf` | `GET` | Download deterministic printable PDF summary report |
-| `/api/locations/kendras` | `GET` | Find nearest PMBJP Jan Aushadhi Kendras by pincode or GPS coordinates |
-| `/api/recognition/preview` | `POST` | Upload packaging image for OpenCV quality audit and OCR extraction |
-| `/api/benchmarks` | `GET` | Retrieve official Rajya Sabha parliamentary survey price pairs |
-| `/api/ai/status` | `GET` | Check local Ollama daemon and Gemma model status |
+| Endpoint                          | Method   | Description                                                                |
+| :-------------------------------- | :------- | :------------------------------------------------------------------------- |
+| `/api/health`                   | `GET`  | Health check, catalogue product count, Kendra store count                  |
+| `/api/medicines/search`         | `GET`  | Staged candidate medicine search (`q`, `limit`, `include_ceiling`)   |
+| `/api/medicines/{product_id}`   | `GET`  | Retrieve catalogue product by stable ID (`GEN-xx`, `CEIL-xx`)          |
+| `/api/verify`                   | `POST` | Deterministically verify candidate equivalence and calculate price savings |
+| `/api/evidence/{decision_id}`   | `GET`  | Retrieve full Medicine Evidence Graph chain for any decision               |
+| `/api/evidence`                 | `GET`  | Audit list of recent verification decisions from SQLite                    |
+| `/api/prescriptions`            | `POST` | Create a new multi-item prescription container                             |
+| `/api/prescriptions/{id}`       | `GET`  | Retrieve prescription items and calculated 3-tier totals                   |
+| `/api/prescriptions/{id}/items` | `POST` | Add prescribed medicine, match generic candidate, run verification         |
+| `/api/prescriptions/{id}/pdf`   | `GET`  | Download deterministic printable PDF summary report                        |
+| `/api/locations/kendras`        | `GET`  | Find nearest PMBJP Jan Aushadhi Kendras by pincode or GPS coordinates      |
+| `/api/recognition/preview`      | `POST` | Upload packaging image for OpenCV quality audit and OCR extraction         |
+| `/api/benchmarks`               | `GET`  | Retrieve official Rajya Sabha parliamentary survey price pairs             |
+| `/api/ai/status`                | `GET`  | Check local Ollama daemon and Gemma model status                           |
 
 Full interactive API specs are available at `http://127.0.0.1:8000/docs`.
 
@@ -239,9 +266,10 @@ Full interactive API specs are available at `http://127.0.0.1:8000/docs`.
 
 ## 🎃 Hacktoberfest & Contributing
 
-We actively participate in **Hacktoberfest** and welcome contributions from the global open-source community! 
+We actively participate in **Hacktoberfest** and welcome contributions from the global open-source community!
 
 ### How to Get Involved:
+
 - Check our [**`CONTRIBUTING.md`**](CONTRIBUTING.md) for full development standards, branching rules, and PR checklist.
 - Browse [Good First Issues](https://github.com/dsy404/med-cure/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) for beginner-friendly tasks.
 - Help us expand Indian brand aliases in [`brand_aliases.py`](backend/app/services/brand_aliases.py).
